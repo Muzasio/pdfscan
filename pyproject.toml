@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdfscan"
+dynamic = ["version"]
+description = "Fast, sandboxed static scanner for malicious PDFs (CLI + drag-and-drop GUI)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["pikepdf>=8"]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.5"]
+yara = ["yara-python>=4.3"]
+
+[project.scripts]
+pdfscan = "pdfscan.cli:main"
+
+[project.gui-scripts]
+pdfscan-gui = "pdfscan.gui:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "pdfscan.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pdfscan = ["rules/*.yar"]
